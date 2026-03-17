@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 px-4">
+    <div class="w-full max-w-sm">
+        <!-- Card -->
+        <div class="bg-white rounded-2xl shadow-2xl p-6 space-y-6">
+            <!-- Header -->
+            <div class="text-center space-y-2">
+                <h1 class="text-3xl font-bold text-slate-900">Welcome Back</h1>
+                <p class="text-slate-600">Sign in to your account</p>
+            </div>
+
+            <!-- Form -->
+            <form method="post" action="{% url 'login' %}"  class="space-y-5">
+                {% csrf_token %}
+                <!-- Username Field -->
+                <div class="space-y-2">
+                    <label for="username" class="block text-sm font-semibold text-slate-700">
+                        Username
+                    </label>
+                    {{ form.username }}
+                </div>
+
+                <!-- Password Field -->
+                <div class="space-y-2">
+                    <label for="password" class="block text-sm font-semibold text-slate-700">
+                        Password
+                    </label>
+                    {{ form.password }} 
+                </div>
+
+                <!-- Remember & Forgot -->
+                <div class="flex items-center justify-between text-sm">
+                    <label class="flex items-center space-x-2 cursor-pointer">
+                        <input
+                            type="checkbox"
+                            class="w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-2 focus:ring-blue-500"
+                        />
+                        <span class="text-slate-700">Remember me</span>
+                    </label>
+                    <a href="#" class="text-blue-600 hover:text-blue-700 font-medium">
+                        Forgot password?
+                    </a>
+                </div>
+
+                <!-- Submit Button -->
+                <button
+                    type="submit"
+                    id="submitBtn"
+                    class="w-full bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-semibold py-3 rounded-lg transition-all duration-200 disabled:opacity-50"
+                >
+                    Sign In
+                </button>
+            </form>
+
+            <!-- Sign Up Link -->
+            <div class="text-center text-sm text-slate-600">
+                Don't have an account?
+                <a href="#" class="text-blue-600 hover:text-blue-700 font-semibold">
+                    Sign up
+                </a>
+            </div>
+        </div>
+    </div>
+    {% if msg_error %}
+        <div id="toast-container" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-3 w-full max-w-sm px-4 pointer-events-none">
+            <div class="toast-item flex items-center w-full max-w-xs p-4 text-gray-500 bg-white rounded-lg shadow-xl border-l-4 border-red-500" 
+                role="alert">
+                <div class="ms-3 font-normal">Tài khoản hoặc mật khẩu không đúng.</div>
+            </div>
+    </div>
+                
+    {% endif %}
+</div>
+<script>
+   document.addEventListener('DOMContentLoaded', function() {
+        // Tìm tất cả các thông báo có class 'toast-item'
+        const toasts = document.querySelectorAll('.toast-item');
+        
+        toasts.forEach(function(toast) {
+            // Sau 3 giây (3000ms), bắt đầu ẩn đi
+            setTimeout(function() {
+                toast.style.transition = "opacity 0.5s ease";
+                toast.style.opacity = "0";
+                
+                // Sau khi mờ hẳn (0.5s nữa) thì xóa hẳn khỏi HTML
+                setTimeout(function() {
+                    toast.remove();
+                }, 500);
+            }, 3000); 
+        });
+    });
+</script>
+{% endblock %}

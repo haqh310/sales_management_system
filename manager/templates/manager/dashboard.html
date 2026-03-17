@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+  {% load humanize %}
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 px-24">
+    <div class="mb-8">
+      <h1 class="text-2xl font-bold text-gray-900">Shop Orders Analysis</h1>
+    </div>
+    <!-- Analysis Today Cards -->
+    <div class="w-full mb-10">
+      <h1 class="text-md font-semibold text-gray-900 mb-4">Today {{ today }}</h1>
+      <div class="grid grid-cols-1 sm:grid-cols-4 gap-6">
+        <!-- Today Card -->
+        <div class="bg-blue-100 border border-blue-200 rounded-lg p-5">
+          <div class="text-blue-600 text-sm font-medium mb-3">Revenue</div>
+          <div class="text-xl font-semibold text-gray-900">${{ data.0.revenue|floatformat:2|intcomma }}</div>
+        </div>
+        <!-- Yesterday Card -->
+        <div class="bg-purple-100 border border-purple-200 rounded-lg p-5">
+          <div class="text-purple-700 text-sm font-medium mb-3">Orders</div>
+          <div class="text-xl font-semibold text-gray-900">{{ data.0.total_orders|intcomma }} item</div>
+        </div>
+        <!-- 7 Days Ago Card -->
+        <div class="bg-pink-100 border border-pink-200 rounded-lg p-5">
+          <div class="text-pink-600 text-sm font-medium mb-3">Profit</div>
+          <div class="text-xl font-semibold text-gray-900">${{ data.0.profit|floatformat:2|intcomma }}</div>
+        </div>
+        <!-- 30 Days Ago Card -->
+        <div class="bg-rose-100 border border-rose-200 rounded-lg p-5">
+          <div class="text-rose-600 text-sm font-medium mb-3">Refund rate</div>
+          <div class="text-xl font-semibold text-gray-900">{{ data.0.refund_rate|floatformat:2|intcomma }} %</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl border border-gray-200 p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="w-full pr-4">
+      {% include "manager/partials/charts.html" with labels=revenue_chart.labels data=revenue_chart.data chart_id="revenueChart" chart_type="Revenue" color="rgba(59, 130, 246, 1)" %}
+      </div>
+      <div class="w-full pl-4">
+      {% include "manager/partials/charts.html" with labels=profit_chart.labels data=profit_chart.data chart_id="profitChart" chart_type="Profit" color="rgba(72, 187, 120, 1)" %}
+      </div>
+      
+    </div>
+  </div>
+{% endblock %}

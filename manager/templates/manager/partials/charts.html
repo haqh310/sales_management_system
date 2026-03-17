@@ -1,0 +1,58 @@
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<h2 class="text-lg font-semibold text-gray-900">{{ chart_type }} Trend</h2>
+<div class="w-full">
+    <canvas id="{{ chart_id }}"></canvas>
+</div>
+<script>
+(function() {
+    const ctx = document.getElementById('{{ chart_id }}').getContext('2d');
+    const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+    gradient.addColorStop(0, 'rgba(54, 162, 235, 0.5)'); // Màu xanh đậm ở trên
+    gradient.addColorStop(1, 'rgba(54, 162, 235, 0)');   // Mờ dần về trắng ở dưới
+
+    const dataset = {
+        labels: {{ labels|safe }}, // Dữ liệu 30 ngày từ Django
+        datasets: [{
+            label: '{{ chart_type }}', // Nhãn cho đường kẻ
+            data: {{ data|safe }}, // Dữ liệu thực tế
+            fill: true,                 // QUAN TRỌNG: Kích hoạt Area Chart
+            backgroundColor: gradient,   // Đổ màu nền Gradient
+            borderColor: 'rgb(54, 162, 235)', // Màu đường kẻ
+            borderWidth: 3,
+            tension: 0.4,               // Bo tròn đường kẻ (0.4 là đẹp nhất)
+            pointRadius: 1.5,             // Kích thước điểm dữ liệu
+            pointHoverRadius: 6,
+        }]
+    };
+    const config = {
+    type: 'line', // Area Chart thực chất là một Line Chart có fill
+    data: dataset,
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { display: false } // Ẩn chú thích nếu chỉ có 1 đường
+        },
+        scales: {
+            x: {
+                grid: { display: false }, // Ẩn lưới dọc cho sạch
+                ticks: {
+                    autoSkip: true,
+                    maxTicksLimit: 10 // Giới hạn số nhãn hiển thị để không bị đè chữ
+                }
+            },
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    callback: function(value) {
+                        return '$' + value.toLocaleString(); // Định dạng tiền tệ
+                    }
+                }
+            }
+        }
+    }
+};
+
+new Chart(ctx, config);
+})();
+</script>

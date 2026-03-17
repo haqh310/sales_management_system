@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>
+      {% block title %}Sale Management System{% endblock %}
+    </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+  </head>
+  <body class="flex flex-col min-h-screen bg-slate-80">
+    <div class="flex-grow">
+      {% if user.is_authenticated %}
+        <div class="bg-white border-b border-gray-100">
+          <div class="max-w-full px-0 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3 px-12">
+              <div class="w-10 h-10 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-lg flex items-center justify-center shadow-sm">
+                <span class="text-black font-bold text-lg">S</span>
+              </div>
+              <h1 class="text-2xl font-bold text-gray-900">Sales Management</h1>
+            
+            <nav class="flex items-center gap-1 mx-4">
+              <a href="{% url 'manager_dashboard' %}"
+                 class="mx-4 px-4 py-2 text-sm font-medium  transition-colors 
+                 {% if request.resolver_match.url_name == 'manager_dashboard' %}
+                 border-b-2 border-blue-600
+                 {% else %}
+                hover:text-slate-800 border-b-2 border-transparent {% endif %}">
+                Home
+              </a>
+              <a href="{% url 'analysis_orders' %}"
+                 class="mx-4 px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-800 hover:bg-slate-50  transition-colors
+                 {% if request.resolver_match.url_name == 'analysis_orders' %}
+                border-b-2 border-blue-600  {% else %}
+                hover:text-slate-800 border-b-2 border-transparent{% endif %}">
+                Analysis
+              </a>
+            </nav>
+            </div>
+            <div class="flex items-center">
+              <span class="text-black text-sm mr-3">Hi, {{ user.username }}</span>
+              <a href="{% url 'logout' %}"
+                 class="flex items-center gap-2 text-gray-600 hover:text-red-600 transition-colors py-2 px-3 rounded-md hover:bg-gray-50">
+                <span class="text-sm font-medium">Logout</span>
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     class="w-5 h-5"
+                     fill="none"
+                     viewBox="0 0 24 24"
+                     stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      {% endif %}
+      <div class="container-fluid ">
+
+        {% block content %}{% endblock %}
+      </div>
+    </div>
+    <footer class="border-t border-border px-6 py-4 bg-white">
+      <p class="text-center text-muted text-sm">2026 Dashboard. All rights reserved.</p>
+    </footer>
+    <script>lucide.createIcons();</script>
+  </body>
+</html>
